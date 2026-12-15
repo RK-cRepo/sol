@@ -159,13 +159,6 @@
     tx = ty = null;
   }, { passive: true });
 
-  // ── Subscribe buttons + footer ──
-  const subs = [];
-  if (CFG.telegramUrl) subs.push(`<a class="btn" href="${esc(CFG.telegramUrl)}" target="_blank" rel="noopener">✈️ Join on Telegram</a>`);
-  if (CFG.whatsappUrl) subs.push(`<a class="btn" href="${esc(CFG.whatsappUrl)}" target="_blank" rel="noopener">💬 WhatsApp channel</a>`);
-  subs.push(`<button id="btnInstall" class="hidden">📲 Add to home screen</button>`);
-  if (!CFG.telegramUrl && !CFG.whatsappUrl) subs.unshift(`<span class="muted">Telegram channel coming soon ✨</span>`);
-  $("subButtons").innerHTML = subs.join("");
 
   // ── Install as app (PWA) ──
   let deferredPrompt;

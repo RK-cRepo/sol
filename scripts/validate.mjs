@@ -1,5 +1,5 @@
 // Safety check: makes sure config.js and words.js are valid before anything goes live.
-// Runs automatically on every push (check.yml) and before every Telegram post.
+// Runs automatically on every push, before the website is published.
 // Run locally:  node scripts/validate.mjs
 
 import fs from "node:fs";
@@ -23,8 +23,6 @@ if (!CFG) errors.push("config.js must define window.SITE_CONFIG");
 else {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(CFG.startDate || "") || isNaN(Date.parse(CFG.startDate)))
     errors.push(`config.js startDate must look like "2026-12-15" (got "${CFG.startDate}")`);
-  for (const k of ["telegramUrl", "whatsappUrl"])
-    if (CFG[k] && !/^https:\/\//.test(CFG[k])) errors.push(`config.js ${k} must start with https:// (got "${CFG[k]}")`);
 }
 
 if (!Array.isArray(WORDS) || WORDS.length === 0) errors.push("words.js must define a non-empty window.WORDS list");

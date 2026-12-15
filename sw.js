@@ -1,6 +1,6 @@
 // Tiny service worker: lets the site open offline and be installed as an app.
 // Network-first, so new words always show when online. Bump VERSION after big changes.
-const VERSION = "sol-v1";
+const VERSION = "sol-v2";
 const FILES = ["./", "index.html", "style.css", "app.js", "words.js", "config.js", "manifest.json", "icon.svg"];
 
 self.addEventListener("install", (e) => {

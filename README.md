@@ -59,15 +59,8 @@ Many connect to Tamil life and history, for example:
 ## ⚙️ How it works
 
 ```
-                ┌───────────────────────────── GitHub ─────────────────────────────┐
-  you edit      │                                                                  │
-  words.js ───► │  push ──► ✅ Check & publish ──► passes? ──► 🌐 GitHub Pages     │──► visitors
-                │              (validate words,     │                (website)     │
-                │               check JS)           └─ fails? → site keeps the     │
-                │                                     last good version + email    │
-                │                                                                  │
-                │  ⏰ every day 7:00 AM IST ──► 📨 Daily word → Telegram ──────────│──► subscribers
-                └──────────────────────────────────────────────────────────────────┘
+  you add a word ──► GitHub checks it ──► ✅ OK ──► 🌐 website updates ──► visitors
+                                       └─ ❌ typo ──► live site stays as it was
 ```
 
 - **No server, no database.** The site is plain HTML/CSS/JS. Each visitor's browser works out
@@ -77,17 +70,6 @@ Many connect to Tamil life and history, for example:
   (Add `?preview` to the URL to see them all.)
 - **Every word has its own link**, e.g. `…/#/word/serendipity`, so it's easy to share.
 
-### 🛡️ Built not to break
-
-| Risk | What protects it |
-|---|---|
-| A typo in `words.js` or `config.js` | Every push is **validated first**. If it fails, the live site is **not** updated and GitHub emails you. |
-| Telegram or the network hiccups | The poster **retries up to 4 times**, then falls back to a plain-text message. |
-| GitHub pausing scheduled jobs after 60 idle days | The daily job **re-enables itself** every run. |
-| Two posts running at once | A **concurrency lock** allows only one at a time. |
-| Telegram isn't set up yet | The daily job does a **dry run** and stays green. Nothing fails. |
-| Visitor is offline | A **service worker** serves the last cached version. |
-
 ## 🗂️ Project structure
 
 ```
@@ -95,15 +77,13 @@ Many connect to Tamil life and history, for example:
 ├── style.css                  design + responsive layout
 ├── app.js                     picks today's word, navigation, listen, share
 ├── words.js                   ✏️ the word list (edit this to add words)
-├── config.js                  ✏️ start date, Telegram / WhatsApp links
+├── config.js                  ✏️ start date of the series
 ├── manifest.json, sw.js       installable app + offline support
 ├── icon.svg                   app icon
 ├── scripts/
-│   ├── validate.mjs           checks words.js & config.js
-│   └── post-telegram.mjs      posts today's word to Telegram
+│   └── validate.mjs           checks words.js & config.js
 └── .github/workflows/
-    ├── deploy.yml             check → publish the website
-    └── daily-word.yml         7:00 AM IST → Telegram
+    └── deploy.yml             check → publish the website
 ```
 
 ## 🚀 Run it yourself
@@ -135,19 +115,6 @@ Copy any block in [`words.js`](words.js), paste it at the end, and edit it:
 ```
 
 Check it before pushing: `node scripts/validate.mjs`
-
-## 📨 Daily Telegram posts (optional)
-
-1. Create a **public Telegram channel**.
-2. Message **@BotFather** → `/newbot` → copy the token. Add the bot to your channel as an **admin** with *Post messages*.
-3. In the repo: **Settings → Secrets and variables → Actions** → add
-   - `TELEGRAM_BOT_TOKEN`: the token
-   - `TELEGRAM_CHAT_ID`: your channel's `@name`
-4. **Actions → Daily word → Telegram → Run workflow** to test.
-5. Put the channel link in `config.js` → `telegramUrl`. A **Join on Telegram** button appears on the site.
-
-Posts go out every day at **7:00 AM India time** (`cron: "30 1 * * *"` in UTC).
-Preview the message locally: `node scripts/post-telegram.mjs`
 
 ## 🔊 About the Tamil voice
 

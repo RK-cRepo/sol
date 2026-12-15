@@ -141,15 +141,6 @@ button:active { transform: scale(.97); }
 button:disabled { opacity: .35; cursor: default; transform: none; }
 button.ghost { background: transparent; }
 
-/* ── Subscribe ── */
-.subscribe {
-  margin-top: 28px; text-align: center; padding: clamp(20px, 4vw, 30px) 20px;
-  border-radius: var(--radius); background: var(--bg2); border: 1px solid rgba(201,161,74,.2);
-}
-.subscribe h2 { font-family: var(--serif); font-size: clamp(1.4rem, 1rem + 1.5vw, 1.9rem); margin: 0 0 6px; }
-.subscribe p { color: var(--muted); margin: 0 0 16px; }
-.sub-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
-
 /* ── Archive ── */
 .archive-title { font-family: var(--serif); font-size: clamp(1.9rem, 1.2rem + 2.5vw, 2.8rem); text-align: center; margin: 10px 0 4px; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 12px; margin-top: 18px; }
@@ -163,6 +154,7 @@ button.ghost { background: transparent; }
 .tile .t-ta { font-family: var(--tamil); color: var(--muted); font-size: .9rem; }
 .tile.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
 
+.footer #btnInstall { margin-bottom: 10px; }
 .footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 18px 18px calc(18px + var(--bar-h)); }
 
 /* ── Toast ── */
