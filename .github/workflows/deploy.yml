@@ -1,0 +1,56 @@
+name: Check & publish website
+
+# Every change goes through the checks first.
+# ✅ checks pass → the website is updated.
+# ❌ checks fail → the website keeps the last good version and GitHub emails you.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check words and settings
+        run: node scripts/validate.mjs
+      - name: Check all JavaScript parses
+        run: for f in app.js sw.js config.js words.js scripts/*.mjs; do node --check "$f"; done
+      - name: Preview today's Telegram message (dry run)
+        run: node scripts/post-telegram.mjs
+      - name: Package website
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p _site
+          cp index.html style.css app.js config.js words.js sw.js manifest.json icon.svg .nojekyll _site/
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

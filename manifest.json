@@ -1,0 +1,13 @@
+{
+  "name": "Sol · சொல் — A Word a Day",
+  "short_name": "Sol",
+  "description": "One rare, beautiful English word every day — with its meaning in Tamil.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14110d",
+  "theme_color": "#14110d",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

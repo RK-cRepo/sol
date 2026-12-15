@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sol · சொல் — A Beautiful Word Every Day</title>
+  <meta name="description" content="One rare, beautiful English word every day — with its meaning in Tamil." />
+  <meta name="theme-color" content="#14110d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="Sol · சொல் — A Beautiful Word Every Day" />
+  <meta property="og:description" content="One rare, beautiful English word every day — with its meaning in Tamil." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <span class="brand-mark">சொ</span>
+      <span class="brand-text">Sol <small>· a word a day</small></span>
+    </a>
+    <nav class="tabs">
+      <a href="#/">Today</a>
+      <a href="#/archive">Archive</a>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- ── Word view ── -->
+    <section id="view-word" class="view">
+      <div class="day-label" id="dayLabel"></div>
+
+      <article class="card" id="card">
+        <div class="card-head">
+          <p class="pos" id="pos"></p>
+          <h1 class="word" id="word"></h1>
+          <p class="pron">
+            <span id="pron"></span>
+            <span class="ta" id="tamilSound"></span>
+          </p>
+          <div class="tamil-block">
+            <h3 class="ta">தமிழில்</h3>
+            <p class="ta big" id="tamil"></p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="block">
+            <h3>Definition</h3>
+            <p id="definition"></p>
+          </div>
+          <div class="block">
+            <h3>In a sentence</h3>
+            <p class="example" id="example"></p>
+            <p class="ta muted-ink" id="exampleTamil"></p>
+          </div>
+          <details class="block origin">
+            <summary>📜 Where does this word come from?</summary>
+            <p id="origin"></p>
+          </details>
+        </div>
+      </article>
+
+      <!-- On phones this becomes a fixed bottom bar, like a native app -->
+      <div class="actions" id="actions">
+        <button id="btnPrev" class="ghost" aria-label="Previous word"><span class="ico">←</span><span class="lbl">Prev</span></button>
+        <button id="btnSpeak" aria-label="Listen"><span class="ico">🔊</span><span class="lbl">Listen</span></button>
+        <button id="btnShare" aria-label="Share"><span class="ico">↗</span><span class="lbl">Share</span></button>
+        <button id="btnNext" class="ghost" aria-label="Next word"><span class="lbl">Next</span><span class="ico">→</span></button>
+      </div>
+
+      <section class="subscribe">
+        <h2>Get a new word every morning</h2>
+        <p>Free. No ads. No login. Just one beautiful word a day.</p>
+        <div class="sub-buttons" id="subButtons"></div>
+      </section>
+    </section>
+
+    <!-- ── Archive view ── -->
+    <section id="view-archive" class="view hidden">
+      <h2 class="archive-title">The collection</h2>
+      <p class="muted center" id="archiveNote"></p>
+      <div class="grid" id="archiveGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    Made with ☕ &amp; code by <span id="creator"></span>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="words.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
