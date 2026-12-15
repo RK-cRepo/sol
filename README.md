@@ -1,115 +1,167 @@
-# Sol · சொல் — A beautiful word every day
+<div align="center">
 
-A tiny website that shows one rare, beautiful English word per day, with its meaning in Tamil,
-an example sentence, its history and a 🔊 listen button.
-One app that adapts to every screen: phone (app-style bottom bar + swipe), tablet, laptop and large monitors.
+# சொ &nbsp;Sol · சொல்
 
-No server, no database, no cost. Plain HTML/CSS/JS, hosted free on GitHub Pages.
+### One beautiful English word a day, with its meaning in Tamil.
 
-## Files
+*Rare. Positive. Old. Words that sound as good as they mean.*
 
-| File | What it is | Do you edit it? |
-|---|---|---|
-| `config.js` | Your name, Instagram handle, start date, Telegram link | ✅ Yes |
-| `words.js` | The 30 words (one per day, loops after the last) | ✅ To add/fix words |
-| `index.html`, `style.css`, `app.js` | The app itself | Only if you want to change design |
-| `manifest.json`, `sw.js`, `icon.svg` | Makes it installable as a phone app | No |
+![HTML](https://img.shields.io/badge/built%20with-HTML%20%C2%B7%20CSS%20%C2%B7%20JS-c9a14a?style=flat-square)
+![No framework](https://img.shields.io/badge/framework-none-2a2118?style=flat-square)
+![Cost](https://img.shields.io/badge/cost-%E2%82%B90-c9a14a?style=flat-square)
+![Hosting](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-2a2118?style=flat-square)
+
+</div>
 
 ---
 
-## Step 1 — Try it on your laptop (2 minutes)
+## ✨ What it is
 
-1. Open the folder `C:\veeva\Test\test02\word-of-the-day`
-2. Double-click `index.html`. It opens in your browser. That's today's word.
-3. Try:
-   - **Archive** (top right): words revealed so far
-   - Add `?preview` before the `#` to see **all 30** (creator mode), e.g.
-     `index.html?preview#/archive`
-   - Use **← →** arrow keys on a laptop, or **swipe** the card on a phone, to move between words
-   - Resize the browser window (or press F12 → device toolbar) to see the phone/tablet layouts
+**Sol** (சொல், Tamil for *"word"*) is a tiny word-of-the-day app. Every day it reveals one
+rare, beautiful English word, and explains it for Tamil speakers:
 
-## Step 2 — Personalise
+| | |
+|---|---|
+| 🔤 **The word** | with pronunciation in English *and* Tamil script (e.g. செரன்டிபிட்டி) |
+| 📝 **Definition** | simple, clear English |
+| 🇮🇳 **தமிழில்** | the meaning in Tamil |
+| 💬 **In a sentence** | an example in English, with its Tamil translation |
+| 📜 **Origin** | the story behind the word |
+| 🔊 **Listen** | reads it aloud using the browser's built-in voice |
 
-Open `config.js` in any editor (VS Code / Notepad) and change:
+> **Today's word might be:** **Petrichor** — *மண் வாசனை*
+> "The pleasant, earthy smell that comes when rain falls on dry ground."
+
+## 📱 Works on every screen
+
+| Phone | Tablet | Laptop / Desktop |
+|---|---|---|
+| App-style bottom bar, **swipe** between words | Centred card | Two-column card, **← →** keys |
+
+It can also be **installed like an app**: *Add to Home Screen* on Android or iPhone.
+Works offline after the first visit.
+
+## 📚 The words
+
+30 hand-picked words, each positive, a little old-fashioned, and lovely to say:
+
+> Serendipity · Apricity · Halcyon · Mellifluous · Magnanimous · Petrichor · Munificent ·
+> Ineffable · Aubade · Equanimity · Eunoia · Resplendent · Philomath · Sanguine ·
+> Quintessence · Lambent · Felicity · Zenith · Elysian · Gossamer · Ebullient ·
+> Sempiternal · Vivacious · Panacea · Redolent · Ethereal · Fortitude · Comity ·
+> Eudaimonia · Benison
+
+Many connect to Tamil life and history, for example:
+- **Munificent**: Vallal Pari, who gave his chariot to a jasmine creeper
+- **Ebullient**: from Latin *"to boil over"*, just like பொங்கல்
+- **Serendipity**: born from *Serendip*, the old name of Sri Lanka
+
+## ⚙️ How it works
+
+```
+                ┌───────────────────────────── GitHub ─────────────────────────────┐
+  you edit      │                                                                  │
+  words.js ───► │  push ──► ✅ Check & publish ──► passes? ──► 🌐 GitHub Pages     │──► visitors
+                │              (validate words,     │                (website)     │
+                │               check JS)           └─ fails? → site keeps the     │
+                │                                     last good version + email    │
+                │                                                                  │
+                │  ⏰ every day 7:00 AM IST ──► 📨 Daily word → Telegram ──────────│──► subscribers
+                └──────────────────────────────────────────────────────────────────┘
+```
+
+- **No server, no database.** The site is plain HTML/CSS/JS. Each visitor's browser works out
+  *"how many days since the start date?"*, and that number picks the word from `words.js`.
+  After the last word it loops back to the first.
+- **Words unlock one per day.** Future words stay hidden until their day.
+  (Add `?preview` to the URL to see them all.)
+- **Every word has its own link**, e.g. `…/#/word/serendipity`, so it's easy to share.
+
+### 🛡️ Built not to break
+
+| Risk | What protects it |
+|---|---|
+| A typo in `words.js` or `config.js` | Every push is **validated first**. If it fails, the live site is **not** updated and GitHub emails you. |
+| Telegram or the network hiccups | The poster **retries up to 4 times**, then falls back to a plain-text message. |
+| GitHub pausing scheduled jobs after 60 idle days | The daily job **re-enables itself** every run. |
+| Two posts running at once | A **concurrency lock** allows only one at a time. |
+| Telegram isn't set up yet | The daily job does a **dry run** and stays green. Nothing fails. |
+| Visitor is offline | A **service worker** serves the last cached version. |
+
+## 🗂️ Project structure
+
+```
+├── index.html                 the page
+├── style.css                  design + responsive layout
+├── app.js                     picks today's word, navigation, listen, share
+├── words.js                   ✏️ the word list (edit this to add words)
+├── config.js                  ✏️ start date, Telegram / WhatsApp links
+├── manifest.json, sw.js       installable app + offline support
+├── icon.svg                   app icon
+├── scripts/
+│   ├── validate.mjs           checks words.js & config.js
+│   └── post-telegram.mjs      posts today's word to Telegram
+└── .github/workflows/
+    ├── deploy.yml             check → publish the website
+    └── daily-word.yml         7:00 AM IST → Telegram
+```
+
+## 🚀 Run it yourself
+
+**Locally:** just double-click `index.html`. No install needed.
+
+**Online (free):**
+1. Fork or clone this repo.
+2. **Settings → Pages → Source: GitHub Actions**.
+3. Push any change. Your site appears at `https://<username>.github.io/<repo>/`.
+
+## ✏️ Adding a word
+
+Copy any block in [`words.js`](words.js), paste it at the end, and edit it:
 
 ```js
-startDate: "2026-12-15",        // the day your series starts (word #1)
-creatorName: "Your Name",
-instagramHandle: "your.handle",
+{
+  word: "Serendipity",
+  slug: "serendipity",                     // used in the link: #/word/serendipity
+  pronunciation: "ser-uhn-DIP-i-tee",
+  tamilSound: "செரன்டிபிட்டி",
+  partOfSpeech: "noun",
+  definition: "The happy accident of finding something good without looking for it.",
+  tamil: "எதிர்பாராமல் கிடைக்கும் நல்வாய்ப்பு",
+  example: "Finding my favourite old book at a roadside stall was pure serendipity.",
+  exampleTamil: "சாலையோரக் கடையில் ...",
+  origin: "Coined in 1754 by Horace Walpole ..."
+},
 ```
 
-Open `words.js` and **read the Tamil lines** (`tamil`, `exampleTamil`, `tamilSound`).
-They were written by AI; fix anything that doesn't sound natural. You can also reorder words:
-the order in the file is the order of the days.
+Check it before pushing: `node scripts/validate.mjs`
 
-## Step 3 — Put it online for free (GitHub Pages, ~10 minutes)
+## 📨 Daily Telegram posts (optional)
 
-1. Go to <https://github.com/new> and create a **public** repository named e.g. `sol` (no README).
-2. Upload the files: on the new repo page click **"uploading an existing file"**,
-   drag in **all files from this folder** (not the folder itself), click **Commit changes**.
+1. Create a **public Telegram channel**.
+2. Message **@BotFather** → `/newbot` → copy the token. Add the bot to your channel as an **admin** with *Post messages*.
+3. In the repo: **Settings → Secrets and variables → Actions** → add
+   - `TELEGRAM_BOT_TOKEN`: the token
+   - `TELEGRAM_CHAT_ID`: your channel's `@name`
+4. **Actions → Daily word → Telegram → Run workflow** to test.
+5. Put the channel link in `config.js` → `telegramUrl`. A **Join on Telegram** button appears on the site.
 
-   *Or with git, from this folder:*
-   ```bash
-   git init
-   git add .
-   git commit -m "Sol: word of the day"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/sol.git
-   git push -u origin main
-   ```
-3. In the repo: **Settings → Pages → Build and deployment → Source: "Deploy from a branch"
-   → Branch: `main` / `(root)` → Save**.
-4. Wait ~1 minute. Your site is live at:
-   **`https://<your-username>.github.io/sol/`**
+Posts go out every day at **7:00 AM India time** (`cron: "30 1 * * *"` in UTC).
+Preview the message locally: `node scripts/post-telegram.mjs`
 
-Put that link in your Instagram bio. 🎉
+## 🔊 About the Tamil voice
 
-## Step 4 — A link for each word
+The *Listen* button uses voices already on the visitor's device. English always works.
+Tamil is read aloud only if a Tamil voice is installed
+(Windows: *Settings → Time & language → Speech → Add voices → Tamil*; most Android phones have one).
 
-Every word has its own permanent link, perfect for a story or a reel caption:
+---
 
-```
-https://<your-username>.github.io/sol/#/word/serendipity
-https://<your-username>.github.io/sol/#/word/petrichor
-```
+<div align="center">
 
-The 🔊 Tamil voice only plays if the device has a Tamil voice installed
-(Windows: Settings → Time & language → Speech → Add voices → Tamil). English always works.
+*Made with ☕ & code · for everyone who loves words*
 
-## Step 5 — Telegram channel that posts by itself every morning (free)
+**கற்றது கைம்மண் அளவு, கல்லாதது உலகளவு**
+<br><sub>What we have learned is a handful of sand; what we have yet to learn is the size of the world.</sub>
 
-**A. Create the channel (phone, 2 min)**
-1. Telegram → ✏️ → **New Channel** → name: `Sol · சொல்` → **Public** → link e.g. `t.me/solwords`.
-
-**B. Create a bot that posts for you (2 min)**
-1. In Telegram, search **@BotFather** → send `/newbot` → give it a name and a username ending in `bot`.
-2. BotFather replies with a **token** like `123456:ABC-xyz...`. Keep it secret; never put it in the code.
-3. Open your channel → ⋮ → **Administrators → Add Admin** → search your bot → allow **Post messages**.
-
-**C. Connect it to GitHub (3 min)**
-1. Your repo → **Settings → Secrets and variables → Actions → New repository secret**:
-   - `TELEGRAM_BOT_TOKEN` = the token from BotFather
-   - `TELEGRAM_CHAT_ID` = `@solwords` (your channel's @name)
-2. Make sure the `.github` and `scripts` folders were uploaded too.
-3. Repo → **Actions** tab → enable workflows if asked → **Daily word → Telegram → Run workflow**.
-   Check your channel: the word should appear within a minute. 🎉
-
-From now on it posts automatically **every day at 7:00 AM India time**.
-(To change the time, edit `.github/workflows/daily-word.yml`. It's in UTC, which is India time minus 5:30.)
-
-**D. Show the Join button on the site**
-In `config.js` set `telegramUrl: "https://t.me/solwords"` and upload again.
-The "coming soon" text is replaced by **✈️ Join on Telegram**.
-
-**WhatsApp Channel too?** WhatsApp → Updates → Channels → + → create it, then paste its link into
-`whatsappUrl` in `config.js`. WhatsApp has no free auto-posting, so forward the Telegram message there yourself.
-
-Preview the message any time: `node scripts/post-telegram.mjs` (prints it, doesn't post).
-
-Visitors can also tap **📲 Add to home screen** (Android/Chrome) or **Share → Add to Home Screen** (iPhone)
-to install it like an app.
-
-## Adding more words
-
-Copy any `{ ... }` block in `words.js`, paste it at the end, edit the fields, upload again.
-The site picks them up automatically. The day number is simply the position in the list.
+</div>

@@ -166,9 +166,6 @@
   subs.push(`<button id="btnInstall" class="hidden">📲 Add to home screen</button>`);
   if (!CFG.telegramUrl && !CFG.whatsappUrl) subs.unshift(`<span class="muted">Telegram channel coming soon ✨</span>`);
   $("subButtons").innerHTML = subs.join("");
-  $("creator").innerHTML = CFG.instagramHandle
-    ? `<a href="https://instagram.com/${esc(CFG.instagramHandle)}" target="_blank" rel="noopener">${esc(CFG.creatorName)}</a>`
-    : esc(CFG.creatorName);
 
   // ── Install as app (PWA) ──
   let deferredPrompt;
