@@ -61,7 +61,7 @@ a { color: var(--gold-soft); text-decoration: none; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); min-width: 0; }
 .brand-mark {
   flex: none; font-family: var(--tamil); font-weight: 600; font-size: .8rem;
-  width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+  height: 36px; min-width: 36px; padding: 0 9px; border-radius: 10px; display: grid; place-items: center; line-height: 1;
   background: linear-gradient(135deg, var(--gold), #8a6a2a); color: var(--bg);
 }
 .brand-text { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; white-space: nowrap; }

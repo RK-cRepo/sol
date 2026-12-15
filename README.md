@@ -1,6 +1,8 @@
 <div align="center">
 
-# சொ &nbsp;Sol · சொல்
+<img src="icon.svg" width="96" alt="சொல் logo" />
+
+# Sol · சொல்
 
 ### One beautiful English word a day, with its meaning in Tamil.
 
